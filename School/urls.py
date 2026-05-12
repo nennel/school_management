@@ -21,20 +21,19 @@ from core import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.login , name='login'),
-    path('signup.html', views.signup , name='signup'),
-    path('home.html', views.home , name='home'),
-    path('student.html', views.student , name='student'),
-    path('teacher.html', views.teacher , name='teacher'),
-    path('student.html', views.student , name='student'),
-    path('classes.html', views.classes , name='classes'),
-    path('attendance.html', views.attendance , name='attendance'),
-    path('grades.html', views.grades , name='grades'),
-    path('fees.html', views.fees , name='fees'),
-    path('delete-student/<int:idnumber>/', views.delete_student, name='delete_student'),
-    path('delete-subject/<int:id>/', views.delete_subject, name='delete_subject'),
-    path('select_student.html', views.select_student, name="select_student"),
-    path('addsub.html', views.addsub, name="addsub")
-
-
-
+    path('signup/', views.signup , name='signup'),
+    path('home/', views.home , name='home'),
+    path('student/', views.student , name='student'),
+    path('add-student/', views.add_student, name='add_student'),
+    path('delete-student/<int:id>/', views.delete_student, name='delete_student'),
+    path('teacher/', views.teacher , name='teacher'),
+    path('add-teacher/', views.add_teacher, name='add_teacher'),
+    path('classes/', views.classes , name='classes'),
+    path('attendance/', views.attendance , name='attendance'),
+    path('fees/', views.fees , name='fees'),
+    path('grades/', views.grades, name='grades'),
+    path('save-grade/', views.save_grade, name='save_grade'),
+    path('addsub/', views.addsub, name="addsub"),
+    path('select-student/', views.select_student, name='select_student'),
+    path('logout/', views.logout_view, name='logout'),
 ]

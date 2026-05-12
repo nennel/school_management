@@ -106,93 +106,66 @@
 
         
 
-        </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full">
+<nav class="flex-1 p-4 space-y-1">
+        <a href="{% url 'home' %}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+        </a>
+        <a href="{% url 'student' %}" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-primary-50 text-primary-600">
+          <i data-lucide="users" class="w-5 h-5"></i> Students
+        </a>
+        </nav>
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Student</th>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">ID Number</th>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Class</th>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Department</th>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Gender</th>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase" colspan="2">Enrollment</th>
+                </tr>
+            </thead>
 
-    <thead class="bg-gray-50">
-        <tr>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Student</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">ID Number</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Class</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Department</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Gender</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Subject</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Actions</th>
-        </tr>
-    </thead>
+            <tbody class="divide-y divide-gray-50">
+                {% for student in students %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-5 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        {{ student.firstname }} {{ student.lastname }}
+                    </td>
+                    <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-600">{{ student.idnumber }}</td>
+                    <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-600">{{ student.department }}</td>
+                    <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-600">{{ student.course }}</td>
+                    <td class="px-5 py-4 whitespace-nowrap text-sm text-gray-600">{{ student.gender }}</td>
 
-    <tbody class="divide-y divide-gray-50">
+                    <td class="px-5 py-4 whitespace-nowrap" colspan="2">
+                        <form method="POST" class="flex items-center gap-2">
+                            {% csrf_token %}
+                            <input type="hidden" name="student_id" value="{{ student.id }}">
+                            
+                            <select name="sub" required class="text-sm border border-gray-300 rounded-lg p-1.5 focus:ring-primary-500 focus:border-primary-500 bg-white">
+                                <option value="" disabled selected>Select Subject</option>
+                                {% for subject in subjects %}
+                                    <option value="{{ subject.id }}">{{ subject.code }}</option>
+                                {% endfor %}
+                            </select>
 
-            {% for student in students %}
-
-            <tr class="hover:bg-gray-50">
-
-                <td class="px-5 py-3">
-                  <intput name="student" value="{{student.id}}"></intput>
-                    {{ student.firstname }} {{ student.lastname }}
-                </td>
-
-                <td class="px-5 py-3 text-gray-600">
-                    {{ student.idnumber }}
-                </td>
-
-                <td class="px-5 py-3 text-gray-600">
-                    {{ student.department }}
-                </td>
-
-                <td class="px-5 py-3 text-gray-600">
-                    {{ student.course }}
-                </td>
-
-                <td class="px-5 py-3 text-gray-600">
-                    {{ student.gender }}
-                </td>
-
-                <!-- FORM -->
-                <td class="px-5 py-3" colspan="2">
-
-                    <form method="POST">
-
-                        {% csrf_token %}
-
-                        <select name="sub" required>
-
-                            {% for subject in subjects %}
-
-                                <option value="{{ subject.id }}">
-                                    {{ subject.code }}
-                                </option>
-
-                            {% endfor %}
-
-                        </select>
-
-                        <button type="submit">
-                            Enroll
-                        </button>
-
-                    </form>
-
-                </td>
-
-            </tr>
-
-            {% endfor %}
-
+                            <button type="submit" class="bg-primary-600 text-white px-4 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary-700 transition">
+                                Enroll
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-10 text-gray-400 italic">No students found.</td>
+                </tr>
+                {% endfor %}
             </tbody>
-
-            </table>
-          </div>
-          <div id="studentsEmpty" class="hidden p-12 text-center">
-            <i data-lucide="users" class="w-12 h-12 text-gray-300 mx-auto mb-3"></i>
-            <p class="text-gray-400 text-sm">No students found. Add your first student!</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
+        </table>
+    </div>
+</div>
 
   <!-- Student Modal -->
   <div id="studentModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">

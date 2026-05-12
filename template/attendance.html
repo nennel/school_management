@@ -1,4 +1,4 @@
-{% load static%}
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,13 +21,8 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="style.css">
 </head>
 <body class="font-sans bg-gray-50 min-h-screen">
-
-  <button id="menuToggle" class="md:hidden fixed top-4 left-4 z-50 bg-white p-2 rounded-lg shadow-lg">
-    <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
-  </button>
 
   <div class="flex min-h-screen">
     <aside id="sidebar" class="sidebar w-64 bg-white border-r border-gray-200 flex-shrink-0 flex flex-col transition-transform duration-300 md:translate-x-0">
@@ -43,102 +38,116 @@
         </div>
       </div>
       <nav class="flex-1 p-4 space-y-1">
-        <a href="{% url 'home' %}"  class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200" data-section="dashboard">
+        <a href="{% url 'home' %}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600">
           <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
         </a>
-        <a href="{% url 'student' %}"  class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 transition-all duration-200">
-          <i data-lucide="users" class="w-5 h-5"></i> Students
-        </a>
-        <a href="{% url 'teacher' %}"  class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 transition-all duration-200">
-          <i data-lucide="user-check" class="w-5 h-5"></i> Teachers
-        </a>
-        <a href="{% url 'classes' %}"  class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 transition-all duration-200">
-          <i data-lucide="book-open" class="w-5 h-5"></i> Classes
-        </a>
-        <a href="{% url 'attendance' %}"  class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 transition-all duration-200">
+        <a href="{% url 'attendance' %}" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-primary-50 text-primary-600">
           <i data-lucide="calendar-check" class="w-5 h-5"></i> Attendance
         </a>
-        <a href="{% url 'grades' %}"  class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 transition-all duration-200">
-          <i data-lucide="award" class="w-5 h-5"></i> Grades
-        </a>
-        <a href="{% url 'fees' %}"  class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 transition-all duration-200">
-          <i data-lucide="credit-card" class="w-5 h-5"></i> Fees
-        </a>
-      </nav>
-      <div class="p-4 border-t border-gray-100">
-        <div class="flex items-center gap-3 px-3 py-2">
-          <div class="w-9 h-9 bg-primary-100 rounded-full flex items-center justify-center">
-            <i data-lucide="user" class="w-5 h-5 text-primary-600"></i>
-          </div>
-          <div>
-            <p class="text-sm font-semibold text-gray-700">Admin User</p>
-            <p class="text-xs text-gray-400">admin@edumanage.com</p>
-          </div>
-        </div>
-      </div>
+        </nav>
     </aside>
 
     <main class="flex-1 overflow-auto">
       <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
-        <div class="ml-8 md:ml-0">
-          <h2 class="text-xl font-bold text-gray-800">Attendance</h2>
-          <p class="text-sm text-gray-500">Track daily student attendance records.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="relative hidden sm:block">
-            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" placeholder="Search..." class="pl-10 pr-4 py-2 bg-gray-100 rounded-lg text-sm border border-transparent focus:bg-white w-48 lg:w-64">
-          </div>
-          <button class="relative p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition">
-            <i data-lucide="bell" class="w-5 h-5 text-gray-600"></i>
-            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[10px] text-white flex items-center justify-center">3</span>
-          </button>
+        <div>
+          <h2 class="text-xl font-bold text-gray-800">Take Attendance</h2>
+          <p class="text-sm text-gray-500">Date: {{ today|date:"F d, Y" }}</p>
         </div>
       </header>
 
-      <div class="p-6 fade-in">
+      <div class="p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div class="flex items-center gap-3 flex-wrap">
-            <input type="date" id="attendanceDate" class="px-4 py-2.5 bg-white rounded-xl text-sm border border-gray-200" onchange="renderAttendance()">
-            <select id="attendanceClass" class="px-4 py-2.5 bg-white rounded-xl text-sm border border-gray-200" onchange="renderAttendance()">
-              <option value="">Select Class</option>
+          <form method="GET" action="{% url 'attendance' %}" class="flex items-center gap-3">
+            <select name="class_id" onchange="this.form.submit()" class="px-4 py-2.5 bg-white rounded-xl text-sm border border-gray-200 focus:ring-2 focus:ring-primary-500 outline-none">
+              <option value="">-- Select a Class --</option>
+              {% for class_obj in classes %}
+                <option value="{{ class_obj.id }}" {% if selected_class.id == class_obj.id %}selected{% endif %}>
+                  {{ class_obj.section }} - {{ class_obj.course }}
+                </option>
+              {% endfor %}
             </select>
-          </div>
-          <button onclick="saveAttendance()" class="flex items-center gap-2 bg-primary-600 text-white px-5 py-2.5 rounded-xl hover:bg-primary-700 transition text-sm font-medium">
+            <noscript><button type="submit" class="p-2 bg-gray-200 rounded-lg">Go</button></noscript>
+          </form>
+
+          {% if students %}
+          <button form="attendanceForm" type="submit" class="flex items-center gap-2 bg-primary-600 text-white px-5 py-2.5 rounded-xl hover:bg-primary-700 transition text-sm font-medium shadow-lg shadow-primary-200">
             <i data-lucide="save" class="w-4 h-4"></i> Save Attendance
           </button>
+          {% endif %}
         </div>
+
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full">
-              <thead class="bg-gray-50">
-                <tr>
-                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Student</th>
-                  <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">ID Number</th>
-                  <th class="text-center px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Present</th>
-                  <th class="text-center px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Absent</th>
-                  <th class="text-center px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Late</th>
-                </tr>
-              </thead>
-              <tbody id="attendanceTableBody" class="divide-y divide-gray-50"></tbody>
-            </table>
+          {% if students %}
+          <form id="attendanceForm" method="POST" action="{% url 'attendance' %}">
+            {% csrf_token %}
+            <input type="hidden" name="classroom_id" value="{{ selected_class.id }}">
+            
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Student Name</th>
+                    <th class="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase">ID Number</th>
+                    <th class="text-center px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  {% for student in students %}
+                  <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4 text-sm font-medium text-gray-700">
+                      {{ student.firstname }} {{ student.lastname }}
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-500">
+                      {{ student.idnumber }}
+                    <td class="px-6 py-4 flex justify-center">
+                      {% if user_role == "Student" %}
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold 
+                          {% if status == 'Present' %} bg-green-100 text-green-700 
+                          {% elif status == 'Absent' %} bg-red-100 text-red-700 
+                          {% else %} bg-yellow-100 text-yellow-700 {% endif %}">
+                          {{ status }}
+                        </span>
+                      {% else %}
+                        <div class="flex gap-4">
+                          <input type="radio" ... > P
+                          <input type="radio" ... > A
+                        </div>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </form>
+          {% else %}
+          <div class="p-16 text-center">
+            <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="users" class="w-8 h-8 text-gray-300"></i>
+            </div>
+            <h3 class="text-gray-800 font-semibold">No Students Found</h3>
+            <p class="text-gray-400 text-sm mt-1">
+              {% if selected_class %}
+                No students are enrolled in <b>{{ selected_class.section }}</b>.
+              {% else %}
+                Please select a class from the dropdown to start.
+              {% endif %}
+            </p>
           </div>
-          <div id="attendanceEmpty" class="hidden p-12 text-center">
-            <i data-lucide="calendar-check" class="w-12 h-12 text-gray-300 mx-auto mb-3"></i>
-            <p class="text-gray-400 text-sm">Select a class and date to mark attendance.</p>
-          </div>
+          {% endif %}
         </div>
       </div>
     </main>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 right-6 z-[100] flex items-center gap-3 bg-gray-800 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium">
-    <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
-    <span id="toastMessage">Action completed!</span>
-  </div>
-
-  <script>var currentPage = 'attendance';</script>
-  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // Auto-hide messages after 3 seconds
+    setTimeout(() => {
+      const messages = document.querySelectorAll('.message-toast');
+      messages.forEach(m => m.style.display = 'none');
+    }, 3000);
+  </script>
 </body>
 </html>
