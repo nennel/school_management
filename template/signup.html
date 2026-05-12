@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+</head>
+<body>
+
+<h2>Create Account</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="firstname" placeholder="First Name" required>
+    <input type="text" name="lastname" placeholder="Last Name" required>
+
+
+    <br><br>
+
+    <input type="text" name="idnumber" placeholder="ID Number" required>
+    <label for="gender">Gender</label>
+    <select name="gender" id="gender" required>
+
+    <option value="Male">Male</option>
+
+    <option value="Female">Female</option>
+
+    </select>
+    <label for="role">Select Role:</label>
+    <select name="role" id="role"  required>
+
+    <option value="Student">Student</option>
+
+    <option value="Teacher">Teacher</option>
+
+    <option value="Non-Teaching">Non-Teaching</option>
+
+</select>
+<br>
+<br>
+    <label for="Course">Select course:</label>
+    <br>
+    <select name="course" id="course" required>
+
+    <option value="Computer Science">Computer Science</option>
+
+    <option value="Bio Medical Engeenering">Bio Medical Engeenering</option>
+
+    <option value="Civil Engineering">Civil Engineering</option>
+
+    <option value="Computer Engineering">Computer Engineering</option>
+
+    <option value="Cyber Security">Cyber Security</option>
+    </select>
+<br><br>
+    <label for="department">Select Department:</label>
+    <br>
+    <select name="department" id="department" required>
+
+    <option value="Computer Science">Computer Science</option>
+
+    <option value="Engineering">Engineering</option>
+
+    <option value="Cyber Security">Cyber Security</option>
+    </select>
+    <br><br>
+
+    <input type="password" name="password" placeholder="Password" required>
+    <br><br>
+
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+    <br><br>
+
+    <button type="submit">Signup</button>
+
+
+</form>
+
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+
+<p>Already have an account?
+<a href="{% url 'login' %}">Login</a>
+</p>
+
+</body>
+</html>

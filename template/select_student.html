@@ -1,0 +1,268 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduManage - Students</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' },
+            accent: { 50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a' },
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans bg-gray-50 min-h-screen">
+
+  <button id="menuToggle" class="md:hidden fixed top-4 left-4 z-50 bg-white p-2 rounded-lg shadow-lg">
+    <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+  </button>
+
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="sidebar w-64 bg-white border-r border-gray-200 flex-shrink-0 flex flex-col transition-transform duration-300 md:translate-x-0">
+      <div class="p-6 border-b border-gray-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-gray-800">EduManage</h1>
+            <p class="text-xs text-gray-500">School System</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-gray-100">
+        <div class="flex items-center gap-3 px-3 py-2">
+          <div class="w-9 h-9 bg-primary-100 rounded-full flex items-center justify-center">
+            <i data-lucide="user" class="w-5 h-5 text-primary-600"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-gray-700">Admin User</p>
+            <p class="text-xs text-gray-400">admin@edumanage.com</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 overflow-auto">
+      <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+        <div class="ml-8 md:ml-0">
+          <h2 class="text-xl font-bold text-gray-800">Students</h2>
+          <p class="text-sm text-gray-500">Manage all student records and enrollment.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="relative hidden sm:block">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" placeholder="Search..." class="pl-10 pr-4 py-2 bg-gray-100 rounded-lg text-sm border border-transparent focus:bg-white w-48 lg:w-64">
+          </div>
+          <button class="relative p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition">
+            <i data-lucide="bell" class="w-5 h-5 text-gray-600"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[10px] text-white flex items-center justify-center">3</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="p-6 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="studentSearch" oninput="renderStudents()" placeholder="Search students..." class="pl-10 pr-4 py-2.5 bg-white rounded-xl text-sm border border-gray-200 w-full sm:w-72">
+          </div>
+            <form method="GET">
+
+                <label>Course:</label>
+
+                <select name="course" id="course"
+                    class="pl-10 pr-4 py-2.5 bg-white rounded-xl text-sm border border-gray-200 w-full sm:w-72"
+                    required>
+
+                    <option value="">All Courses</option>
+
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Bio Medical Engineering">Bio Medical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Computer Engineering">Computer Engineering</option>
+                    <option value="Cyber Security">Cyber Security</option>
+
+                </select>
+
+                <button type="submit"
+            class="flex items-center gap-2 bg-primary-600 text-white px-5 py-2.5 rounded-xl hover:bg-primary-700 transition text-sm font-medium shadow-lg shadow-primary-500/20">
+            <i data-lucide="plus" class="w-4 h-4"></i> Search
+        </button>
+            </form>
+    </select>
+
+        
+
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+
+    <thead class="bg-gray-50">
+        <tr>
+            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Student</th>
+            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">ID Number</th>
+            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Class</th>
+            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Department</th>
+            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Gender</th>
+            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Subject</th>
+            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody class="divide-y divide-gray-50">
+
+            {% for student in students %}
+
+            <tr class="hover:bg-gray-50">
+
+                <td class="px-5 py-3">
+                  <intput name="student" value="{{student.id}}"></intput>
+                    {{ student.firstname }} {{ student.lastname }}
+                </td>
+
+                <td class="px-5 py-3 text-gray-600">
+                    {{ student.idnumber }}
+                </td>
+
+                <td class="px-5 py-3 text-gray-600">
+                    {{ student.department }}
+                </td>
+
+                <td class="px-5 py-3 text-gray-600">
+                    {{ student.course }}
+                </td>
+
+                <td class="px-5 py-3 text-gray-600">
+                    {{ student.gender }}
+                </td>
+
+                <!-- FORM -->
+                <td class="px-5 py-3" colspan="2">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <select name="sub" required>
+
+                            {% for subject in subjects %}
+
+                                <option value="{{ subject.id }}">
+                                    {{ subject.code }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit">
+                            Enroll
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+            </table>
+          </div>
+          <div id="studentsEmpty" class="hidden p-12 text-center">
+            <i data-lucide="users" class="w-12 h-12 text-gray-300 mx-auto mb-3"></i>
+            <p class="text-gray-400 text-sm">No students found. Add your first student!</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Student Modal -->
+  <div id="studentModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-overlay absolute inset-0" onclick="closeModal('studentModal')"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between p-5 border-b border-gray-100">
+        <h3 class="text-lg font-bold text-gray-800" id="studentModalTitle">Add New Student</h3>
+        <button onclick="closeModal('studentModal')" class="p-1 hover:bg-gray-100 rounded-lg"><i data-lucide="x" class="w-5 h-5 text-gray-400"></i></button>
+      </div>
+      <form id="studentForm" onsubmit="saveStudent(event)" class="p-5 space-y-4">
+        <input type="hidden" id="studentId">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+            <input type="text" id="studentFirstName" required class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+            <input type="text" id="studentLastName" required class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+          <input type="email" id="studentEmail" required class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Class *</label>
+            <select id="studentClass" required class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+              <option value="">Select Class</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Roll Number *</label>
+            <input type="text" id="studentRoll" required class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+            <select id="studentGender" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+            <input type="text" id="studentPhone" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+          <textarea id="studentAddress" rows="2" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm"></textarea>
+        </div>
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeModal('studentModal')" class="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-200 transition">Cancel</button>
+          <button type="submit" class="flex-1 px-4 py-2.5 bg-primary-600 text-white rounded-xl text-sm font-medium hover:bg-primary-700 transition shadow-lg shadow-primary-500/20">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-[100] flex items-center gap-3 bg-gray-800 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium">
+    <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+    <span id="toastMessage">Action completed!</span>
+  </div>
+
+  <script>var currentPage = 'students';</script>
+  <script src="script.js"></script>
+</body>
+</html>
